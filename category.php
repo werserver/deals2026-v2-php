@@ -42,9 +42,9 @@ include_once 'includes/header.php';
             </div>
         <?php else: ?>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                <?php foreach ($products as $index => $p): ?>
-                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all overflow-hidden flex flex-col">
-                        <a href="product.php?id=<?php echo $index; ?>&cat=<?php echo urlencode($category_name); ?>" class="relative aspect-square overflow-hidden bg-gray-50">
+	                <?php foreach ($products as $index => $p): ?>
+	                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all overflow-hidden flex flex-col">
+	                        <a href="<?php echo get_product_url($index, '', $category_name); ?>" class="relative aspect-square overflow-hidden bg-gray-50">
                             <img src="<?php echo htmlspecialchars($p['product_image']); ?>" 
                                  alt="<?php echo htmlspecialchars($p['product_name']); ?>"
                                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
@@ -55,8 +55,8 @@ include_once 'includes/header.php';
                                 </div>
                             <?php endif; ?>
                         </a>
-                        <div class="p-5 flex flex-col flex-grow">
-                            <a href="product.php?id=<?php echo $index; ?>&cat=<?php echo urlencode($category_name); ?>" class="text-sm font-bold text-gray-800 line-clamp-2 mb-3 group-hover:text-primary transition-colors">
+	                        <div class="p-5 flex flex-col flex-grow">
+	                            <a href="<?php echo get_product_url($index, '', $category_name); ?>" class="text-sm font-bold text-gray-800 line-clamp-2 mb-3 group-hover:text-primary transition-colors">
                                 <?php echo htmlspecialchars($p['product_name']); ?>
                             </a>
                             <div class="mt-auto">

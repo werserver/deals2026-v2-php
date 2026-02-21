@@ -27,7 +27,7 @@ include_once 'includes/header.php';
         <a href="index.php" class="hover:text-primary transition-colors">หน้าแรก</a>
         <i class="fas fa-chevron-right text-[10px]"></i>
         <?php if ($product['category_name']): ?>
-            <a href="category.php?name=<?php echo urlencode($product['category_name']); ?>" class="hover:text-primary transition-colors"><?php echo htmlspecialchars($product['category_name']); ?></a>
+            <a href="<?php echo get_category_url($product['category_name']); ?>" class="hover:text-primary transition-colors"><?php echo htmlspecialchars($product['category_name']); ?></a>
             <i class="fas fa-chevron-right text-[10px]"></i>
         <?php endif; ?>
         <span class="text-gray-900 truncate"><?php echo htmlspecialchars($product['product_name']); ?></span>
@@ -129,43 +129,103 @@ include_once 'includes/header.php';
             <button class="px-8 py-4 text-gray-400 font-bold hover:text-gray-600 whitespace-nowrap">รีวิวจากผู้ซื้อ (5)</button>
         </div>
         
-        <div class="prose prose-indigo max-w-none text-gray-600 leading-relaxed">
-            <p class="mb-6">สัมผัสประสบการณ์การใช้งานที่เหนือระดับด้วย <?php echo htmlspecialchars($product['product_name']); ?> สินค้าคุณภาพที่ผ่านการคัดสรรมาอย่างดีเพื่อคุณโดยเฉพาะ โดดเด่นด้วยดีไซน์ที่ทันสมัยและฟังก์ชันการใช้งานที่ครบครัน ตอบโจทย์ทุกไลฟ์สไตล์การใช้ชีวิตในปัจจุบัน</p>
-            
-            <h4 class="text-gray-900 font-black mb-4">คุณสมบัติเด่น:</h4>
-            <ul class="list-disc pl-6 space-y-2 mb-8">
-                <li>ผลิตจากวัสดุคุณภาพสูง ทนทานต่อการใช้งาน</li>
-                <li>ดีไซน์สวยงาม ทันสมัย เข้าได้กับทุกการแต่งกาย</li>
-                <li>ฟังก์ชันการใช้งานที่ง่ายและสะดวกสบาย</li>
-                <li>คุ้มค่าคุ้มราคา ด้วยส่วนลดพิเศษเฉพาะที่นี่เท่านั้น</li>
-            </ul>
+	        <div class="prose prose-indigo max-w-none text-gray-600 leading-relaxed">
+	            <p class="mb-6">สัมผัสประสบการณ์การใช้งานที่เหนือระดับด้วย <?php echo htmlspecialchars($product['product_name']); ?> สินค้าคุณภาพที่ผ่านการคัดสรรมาอย่างดีเพื่อคุณโดยเฉพาะ โดดเด่นด้วยดีไซน์ที่ทันสมัยและฟังก์ชันการใช้งานที่ครบครัน ตอบโจทย์ทุกไลฟ์สไตล์การใช้ชีวิตในปัจจุบัน</p>
+	            
+	            <h4 class="text-gray-900 font-black mb-4">คุณสมบัติเด่น:</h4>
+	            <ul class="list-disc pl-6 space-y-2 mb-8">
+	                <li>ผลิตจากวัสดุคุณภาพสูง ทนทานต่อการใช้งาน</li>
+	                <li>ดีไซน์สวยงาม ทันสมัย เข้าได้กับทุกการแต่งกาย</li>
+	                <li>ฟังก์ชันการใช้งานที่ง่ายและสะดวกสบาย</li>
+	                <li>คุ้มค่าคุ้มราคา ด้วยส่วนลดพิเศษเฉพาะที่นี่เท่านั้น</li>
+	            </ul>
 
-            <?php if ($config['aiReviewsEnabled']): ?>
-                <div class="bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 mt-12">
-                    <h4 class="text-indigo-900 font-black mb-6 flex items-center gap-3">
-                        <i class="fas fa-robot"></i> AI Reviews & Insights
-                    </h4>
-                    <div class="space-y-6">
-                        <div class="flex gap-4">
-                            <div class="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-sm text-indigo-600 font-bold">A</div>
-                            <div>
-                                <p class="font-bold text-gray-900 mb-1">สมชาย รักษ์ดี <span class="text-xs text-gray-400 font-normal ml-2">ยืนยันการซื้อแล้ว</span></p>
-                                <div class="flex text-yellow-400 text-xs mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                <p class="text-sm text-gray-600">สินค้าคุณภาพดีมากครับ คุ้มค่ากับราคาที่จ่ายไป การจัดส่งก็รวดเร็วทันใจ แนะนำเลยครับสำหรับใครที่กำลังลังเลอยู่</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-sm text-indigo-600 font-bold">W</div>
-                            <div>
-                                <p class="font-bold text-gray-900 mb-1">วิภาวรรณ สวยงาม <span class="text-xs text-gray-400 font-normal ml-2">ยืนยันการซื้อแล้ว</span></p>
-                                <div class="flex text-yellow-400 text-xs mb-2"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                <p class="text-sm text-gray-600">ได้รับสินค้าแล้วค่ะ แพ็คมาอย่างดี สินค้าตรงปกมาก สีสวยถูกใจ ใช้งานได้ดีไม่มีปัญหาอะไรเลยค่ะ</p>
-                            </div>
-                        </div>
+                <!-- Price Comparison Table -->
+                <div class="bg-white rounded-[2rem] border border-gray-100 shadow-sm overflow-hidden mb-12">
+                    <div class="p-6 border-b border-gray-50 bg-gray-50/50">
+                        <h4 class="text-gray-900 font-black flex items-center gap-3 m-0">
+                            <i class="fas fa-exchange-alt text-primary" style="color: <?php echo $config['themeColor']; ?>"></i> เปรียบเทียบราคาจากร้านค้าต่างๆ
+                        </h4>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-[10px] font-black text-gray-400 uppercase tracking-widest border-b border-gray-50">
+                                    <th class="px-6 py-4">ร้านค้า</th>
+                                    <th class="px-6 py-4">คะแนน</th>
+                                    <th class="px-6 py-4">ราคา</th>
+                                    <th class="px-6 py-4 text-right">ดำเนินการ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-50">
+                                <?php 
+                                $comparisons = get_price_comparison($product['product_price']);
+                                foreach ($comparisons as $comp): 
+                                ?>
+                                <tr class="hover:bg-gray-50/50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold text-gray-900 flex items-center gap-2">
+                                                <?php echo htmlspecialchars($comp['shop_name']); ?>
+                                                <?php if ($comp['mall']): ?>
+                                                    <span class="bg-red-600 text-white text-[8px] px-1.5 py-0.5 rounded font-black">MALL</span>
+                                                <?php endif; ?>
+                                            </span>
+                                            <?php if (!empty($comp['badge'])): ?>
+                                                <span class="text-[10px] font-bold text-primary flex items-center gap-1 mt-1" style="color: <?php echo $config['themeColor']; ?>">
+                                                    <i class="<?php echo $comp['badge_icon'] ?? 'fas fa-tag'; ?>"></i> <?php echo htmlspecialchars($comp['badge']); ?>
+                                                </span>
+                                            <?php endif; ?>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-1 text-yellow-400 text-xs">
+                                            <i class="fas fa-star"></i>
+                                            <span class="font-bold text-gray-700"><?php echo $comp['rating']; ?></span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <span class="font-black text-gray-900">฿<?php echo number_format($comp['price']); ?></span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right">
+                                        <a href="<?php echo htmlspecialchars($product['cloaked_url']); ?>" target="_blank" class="inline-flex items-center justify-center px-4 py-2 bg-gray-900 text-white text-xs font-black rounded-lg hover:bg-black transition-all">ไปที่ร้านค้า</a>
+                                    </td>
+                                </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-            <?php endif; ?>
-        </div>
+
+	            <?php if ($config['aiReviewsEnabled']): ?>
+	                <div class="bg-indigo-50 p-8 rounded-[2rem] border border-indigo-100 mt-12">
+	                    <h4 class="text-indigo-900 font-black mb-6 flex items-center gap-3">
+	                        <i class="fas fa-robot"></i> รีวิวจากผู้ซื้อจริง (AI Insights)
+	                    </h4>
+	                    <div class="space-y-6">
+                            <?php 
+                            $reviews = get_random_reviews($product['product_id'], 5);
+                            foreach ($reviews as $review):
+                            ?>
+	                        <div class="flex gap-4">
+	                            <div class="h-12 w-12 rounded-full bg-white flex items-center justify-center shadow-sm text-indigo-600 font-bold border border-indigo-50">
+                                    <?php echo mb_substr($review['name'], 0, 1); ?>
+                                </div>
+	                            <div>
+	                                <p class="font-bold text-gray-900 mb-1"><?php echo htmlspecialchars($review['name']); ?> <span class="text-xs text-gray-400 font-normal ml-2">ยืนยันการซื้อแล้ว</span></p>
+	                                <div class="flex text-yellow-400 text-xs mb-2">
+                                        <?php for($i=0; $i<$review['rating']; $i++): ?><i class="fas fa-star"></i><?php endfor; ?>
+                                        <?php for($i=0; $i<5-$review['rating']; $i++): ?><i class="far fa-star"></i><?php endfor; ?>
+                                    </div>
+	                                <p class="text-sm text-gray-600"><?php echo htmlspecialchars($review['comment']); ?></p>
+                                    <p class="text-[10px] text-gray-400 mt-2"><?php echo $review['date']; ?></p>
+	                            </div>
+	                        </div>
+                            <?php endforeach; ?>
+	                    </div>
+	                </div>
+	            <?php endif; ?>
+	        </div>
     </div>
 
     <!-- Related Products -->
@@ -178,18 +238,18 @@ include_once 'includes/header.php';
                 </h2>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-                <?php foreach ($related_products as $index => $p): ?>
-                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col">
-                        <a href="product.php?id=<?php echo $index; ?><?php echo $keyword ? '&q='.urlencode($keyword) : ''; ?><?php echo $category ? '&cat='.urlencode($category) : ''; ?>" class="relative aspect-square overflow-hidden bg-gray-50">
-                            <img src="<?php echo htmlspecialchars($p['product_image']); ?>" 
-                                 alt="<?php echo htmlspecialchars($p['product_name']); ?>"
-                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                 onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
-                        </a>
-                        <div class="p-4 flex flex-col flex-grow">
-                            <a href="product.php?id=<?php echo $index; ?><?php echo $keyword ? '&q='.urlencode($keyword) : ''; ?><?php echo $category ? '&cat='.urlencode($category) : ''; ?>" class="text-xs font-bold text-gray-800 line-clamp-2 mb-2 group-hover:text-primary transition-colors">
-                                <?php echo htmlspecialchars($p['product_name_display']); ?>
-                            </a>
+	                <?php foreach ($related_products as $index => $p): ?>
+	                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col">
+	                        <a href="<?php echo get_product_url($index, $keyword, $category); ?>" class="relative aspect-square overflow-hidden bg-gray-50">
+	                            <img src="<?php echo htmlspecialchars($p['product_image']); ?>" 
+	                                 alt="<?php echo htmlspecialchars($p['product_name']); ?>"
+	                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+	                                 onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
+	                        </a>
+	                        <div class="p-4 flex flex-col flex-grow">
+	                            <a href="<?php echo get_product_url($index, $keyword, $category); ?>" class="text-xs font-bold text-gray-800 line-clamp-2 mb-2 group-hover:text-primary transition-colors">
+	                                <?php echo htmlspecialchars($p['product_name_display']); ?>
+	                            </a>
                             <div class="mt-auto">
                                 <span class="text-lg font-black text-primary" style="color: <?php echo $config['themeColor']; ?>">
                                     <?php echo format_price($p['product_price']); ?>

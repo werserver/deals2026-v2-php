@@ -66,9 +66,11 @@ include_once 'includes/header.php';
                 </h2>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                <?php foreach ($config['categories'] as $cat): ?>
-                    <a href="category.php?name=<?php echo urlencode($cat); ?>" 
-                       class="group bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all text-center">
+	                <?php foreach ($config['categories'] as $cat): 
+                        $cat_name = is_array($cat) ? ($cat['name'] ?? $cat) : $cat;
+                    ?>
+	                    <a href="<?php echo get_category_url($cat_name); ?>" 
+	                       class="group bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:border-primary/20 transition-all text-center">
                         <div class="h-16 w-16 bg-gray-50 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/10 transition-colors">
                             <i class="fas fa-tag text-2xl text-gray-400 group-hover:text-primary" style="color: <?php echo $config['themeColor']; ?>;"></i>
                         </div>
@@ -99,11 +101,9 @@ include_once 'includes/header.php';
                 <a href="index.php" class="inline-block mt-6 text-primary font-bold hover:underline" style="color: <?php echo $config['themeColor']; ?>;">ดูสินค้าทั้งหมด</a>
             </div>
         <?php else: ?>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                <?php foreach ($products as $index => $p): ?>
-                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all overflow-hidden flex flex-col">
-                        <a href="product.php?id=<?php echo $offset + $index; ?><?php echo $keyword ? '&q='.urlencode($keyword) : ''; ?>" class="relative aspect-square overflow-hidden bg-gray-50">
-                            <img src="<?php echo htmlspecialchars($p['product_image']); ?>" 
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ga103	                <?php foreach ($products as $index => $p): ?>
+104	                    <div class="group bg-white rounded-[2rem] border border-gray-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all overflow-hidden flex flex-col">
+105	                        <a href="<?php echo get_product_url($offset + $index, $keyword); ?>" class="relative aspect-square overflow-hidden bg-gray-50">                       <img src="<?php echo htmlspecialchars($p['product_image']); ?>" 
                                  alt="<?php echo htmlspecialchars($p['product_name']); ?>"
                                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                                  onerror="this.src='https://via.placeholder.com/400x400?text=No+Image'">
@@ -113,8 +113,7 @@ include_once 'includes/header.php';
                                 </div>
                             <?php endif; ?>
                         </a>
-                        <div class="p-5 flex flex-col flex-grow">
-                            <a href="product.php?id=<?php echo $offset + $index; ?><?php echo $keyword ? '&q='.urlencode($keyword) : ''; ?>" class="text-sm font-bold text-gray-800 line-clamp-2 mb-3 group-hover:text-primary transition-colors">
+                        <div class="p-5 flex flex-col flex-gro117	                            <a href="<?php echo get_product_url($offset + $index, $keyword); ?>" class="text-sm font-bold text-gray-800 line-clamp-2 mb-3 group-hover:text-primary transition-colors">
                                 <?php echo htmlspecialchars($p['product_name_display']); ?>
                             </a>
                             <div class="mt-auto">

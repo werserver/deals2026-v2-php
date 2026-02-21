@@ -27,6 +27,7 @@ function get_config() {
         'cloakingToken' => 'QlpXZyCqMylKUjZiYchwB',
         'flashSaleEnabled' => true,
         'aiReviewsEnabled' => false,
+        'modRewriteEnabled' => false,
         'prefixWordsEnabled' => true,
         'prefixWords' => ['ถูกที่สุด', 'ลดราคา', 'ส่วนลดพิเศษ', 'ขายดี', 'แนะนำ', 'คุ้มสุดๆ', 'ราคาดี', 'โปรโมชั่น', 'สุดคุ้ม', 'ห้ามพลาด', 'ราคาถูก', 'ดีลเด็ด', 'ลดแรง', 'ยอดนิยม', 'ราคาพิเศษ']
     ];
@@ -139,10 +140,40 @@ function format_price($price) {
 }
 
 /**
+ * Generate Product URL based on Mod Rewrite setting
+ */
+function get_product_url($id, $keyword = '', $category = '') {
+    $config = get_config();
+    if ($config['modRewriteEnabled']) {
+        return "product-{$id}.html";
+    }
+    
+    $url = "product.php?id={$id}";
+    if ($keyword) $url .= "&q=" . urlencode($keyword);
+    if ($category) $url .= "&cat=" . urlencode($category);
+    return $url;
+}
+
+/**
+ * Generate Category URL based on Mod Rewrite setting
+ */
+function get_category_url($name) {
+    $config = get_config();
+    if ($config['modRewriteEnabled']) {
+        return "category-" . urlencode($name) . ".html";
+    }
+    return "category.php?name=" . urlencode($name);
+}
+
+/**
  * Generate Random Reviews
  */
-function get_random_reviews($count = 5) {
-    $names = ['วิชัย ค.', 'สมหญิง ข.', 'สมชาย ก.', 'ประเสริฐ พ.', 'มาลี ส.', 'กิตติพงษ์ จ.', 'นงลักษณ์ ม.', 'ธนพล ด.', 'ศิริพร ล.', 'อภิชาติ ต.'];
+function get_random_reviews($product_id, $count = 5) {
+    // Use product_id as seed for consistent reviews per product
+    $seed = is_numeric($product_id) ? (int)$product_id : crc32($product_id);
+    srand($seed);
+
+    $names = ['วิชัย ค.', 'สมหญิง ข.', 'สมชาย ก.', 'ประเสริฐ พ.', 'มาลี ส.', 'กิตติพงษ์ จ.', 'นงลักษณ์ ม.', 'ธนพล ด.', 'ศิริพร ล.', 'อภิชาติ ต.', 'นพดล ส.', 'รัตนา ว.', 'สุรศักดิ์ บ.', 'จารุวรรณ ป.', 'ธีรพล น.'];
     $comments = [
         'สินค้าคุณภาพดีมากครับ คุ้มค่ากับราคาที่จ่ายไป การจัดส่งก็รวดเร็วทันใจ แนะนำเลยครับ',
         'ได้รับสินค้าแล้วค่ะ แพ็คมาอย่างดี สินค้าตรงปกมาก สีสวยถูกใจ ใช้งานได้ดีไม่มีปัญหาอะไรเลยค่ะ',
@@ -153,19 +184,41 @@ function get_random_reviews($count = 5) {
         'ส่งไวมากครับ สินค้าคุณภาพดี ราคาไม่แพง คุ้มค่าสุดๆ',
         'แพ็คสินค้ามาดีมากครับ สินค้าไม่เสียหายเลย ใช้งานได้ดีมากครับ',
         'สินค้าสวยมากค่ะ ตรงปกทุกอย่าง ใช้งานง่าย สะดวกมากค่ะ',
-        'คุ้มค่าคุ้มราคามากครับ สินค้าดี มีคุณภาพ แนะนำเลยครับ'
+        'คุ้มค่าคุ้มราคามากครับ สินค้าดี มีคุณภาพ แนะนำเลยครับ',
+        'ใช้ดีบอกต่อครับ ของเค้าดีจริง ไม่จกตาแน่นอน',
+        'ประทับใจมากค่ะ ทั้งสินค้าและการบริการของร้านค้า',
+        'งานเนี๊ยบมากครับ สมราคาจริงๆ ไม่ผิดหวังที่สั่งมา',
+        'ส่งเร็วทันใจวัยรุ่นมากครับ สินค้าแพ็คมาอย่างดีเยี่ยม',
+        'ชอบมากเลยค่ะ สินค้าใช้งานง่ายและมีประสิทธิภาพสูง'
     ];
     $dates = ['2025-07-03', '2024-06-25', '2025-05-21', '2024-04-16', '2025-03-11', '2025-02-10', '2025-01-15', '2024-12-20', '2024-11-05', '2024-10-12'];
 
     $reviews = [];
+    $used_names = [];
+    $used_comments = [];
+
     for ($i = 0; $i < $count; $i++) {
+        // Ensure unique names and comments within the same product review set
+        do {
+            $name = $names[array_rand($names)];
+        } while (in_array($name, $used_names) && count($used_names) < count($names));
+        $used_names[] = $name;
+
+        do {
+            $comment = $comments[array_rand($comments)];
+        } while (in_array($comment, $used_comments) && count($used_comments) < count($comments));
+        $used_comments[] = $comment;
+
         $reviews[] = [
-            'name' => $names[array_rand($names)],
-            'rating' => rand(3, 5),
-            'comment' => $comments[array_rand($comments)],
+            'name' => $name,
+            'rating' => rand(4, 5), // Higher ratings for better look
+            'comment' => $comment,
             'date' => $dates[array_rand($dates)]
         ];
     }
+    
+    // Reset seed to random for other functions
+    srand();
     return $reviews;
 }
 
@@ -187,6 +240,7 @@ function get_price_comparison($base_price) {
         $comparison[] = [
             'shop_name' => $shop['name'],
             'badge' => $shop['badge'],
+            'badge_icon' => $shop['badge'] ? 'fas fa-tag' : '', // Added badge_icon to fix warning
             'mall' => $shop['mall'],
             'rating' => number_format(4 + (rand(0, 10) / 10), 1),
             'price' => $base_val + $diff

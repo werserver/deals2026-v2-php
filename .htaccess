@@ -15,5 +15,10 @@ Options -Indexes
 # Basic URL rewriting (Optional, if host supports mod_rewrite)
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    # You can add pretty URL rules here if needed
+    
+    # Product Page Rewrite: product-123.html
+    RewriteRule ^product-([0-9]+)\.html$ product.php?id=$1 [L,QSA]
+    
+    # Category Page Rewrite: category-name.html
+    RewriteRule ^category-(.*)\.html$ category.php?name=$1 [L,QSA]
 </IfModule>

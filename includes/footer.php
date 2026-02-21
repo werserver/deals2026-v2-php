@@ -18,11 +18,13 @@ $config = get_config();
                 <div>
                     <h4 class="text-sm font-black text-gray-900 uppercase tracking-widest mb-6">หมวดหมู่ยอดนิยม</h4>
                     <ul class="space-y-4">
-                        <?php if (!empty($config['categories'])): ?>
-                            <?php foreach (array_slice($config['categories'], 0, 4) as $cat): ?>
-                                <li><a href="index.php?cat=<?php echo urlencode($cat['name'] ?? $cat); ?>" class="text-sm font-bold text-gray-400 hover:text-primary transition-colors"><?php echo htmlspecialchars($cat['name'] ?? $cat); ?></a></li>
-                            <?php endforeach; ?>
-                        <?php endif; ?>
+	                        <?php if (!empty($config['categories'])): ?>
+	                            <?php foreach (array_slice($config['categories'], 0, 4) as $cat): 
+                                    $cat_name = is_array($cat) ? ($cat['name'] ?? $cat) : $cat;
+                                ?>
+	                                <li><a href="<?php echo get_category_url($cat_name); ?>" class="text-sm font-bold text-gray-400 hover:text-primary transition-colors"><?php echo htmlspecialchars($cat_name); ?></a></li>
+	                            <?php endforeach; ?>
+	                        <?php endif; ?>
                     </ul>
                 </div>
                 <div>

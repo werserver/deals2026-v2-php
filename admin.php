@@ -74,6 +74,7 @@ if (isset($_POST['save_config'])) {
     $config['cloakingToken'] = $_POST['cloakingToken'];
     $config['flashSaleEnabled'] = isset($_POST['flashSaleEnabled']);
     $config['aiReviewsEnabled'] = isset($_POST['aiReviewsEnabled']);
+    $config['modRewriteEnabled'] = isset($_POST['modRewriteEnabled']);
     $config['prefixWordsEnabled'] = isset($_POST['prefixWordsEnabled']);
     
     if (!empty($_POST['keywords'])) {
@@ -301,6 +302,16 @@ $themes = [
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" name="flashSaleEnabled" class="sr-only peer" <?php echo $config['flashSaleEnabled'] ? 'checked' : ''; ?>>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-2xl">
+                        <div>
+                            <p class="font-bold text-gray-900">Mod Rewrite URL (.html)</p>
+                            <p class="text-xs text-gray-400">เปลี่ยน URL หน้าสินค้าให้เป็นแบบ Friendly URL ลงท้ายด้วย .html</p>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" name="modRewriteEnabled" class="sr-only peer" <?php echo $config['modRewriteEnabled'] ? 'checked' : ''; ?>>
                             <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
                         </label>
                     </div>

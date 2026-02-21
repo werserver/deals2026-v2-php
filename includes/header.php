@@ -36,11 +36,13 @@ $config = get_config();
             
             <nav class="hidden md:flex items-center gap-8">
                 <a href="index.php" class="text-sm font-bold text-gray-900 hover:text-primary transition-colors">หน้าแรก</a>
-                <?php if (!empty($config['categories'])): ?>
-                    <?php foreach (array_slice($config['categories'], 0, 3) as $cat): ?>
-                        <a href="index.php?cat=<?php echo urlencode($cat['name'] ?? $cat); ?>" class="text-sm font-bold text-gray-500 hover:text-primary transition-colors"><?php echo htmlspecialchars($cat['name'] ?? $cat); ?></a>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+	                <?php if (!empty($config['categories'])): ?>
+	                    <?php foreach (array_slice($config['categories'], 0, 3) as $cat): 
+                            $cat_name = is_array($cat) ? ($cat['name'] ?? $cat) : $cat;
+                        ?>
+	                        <a href="<?php echo get_category_url($cat_name); ?>" class="text-sm font-bold text-gray-500 hover:text-primary transition-colors"><?php echo htmlspecialchars($cat_name); ?></a>
+	                    <?php endforeach; ?>
+	                <?php endif; ?>
             </nav>
 
             <div class="flex items-center gap-4">
